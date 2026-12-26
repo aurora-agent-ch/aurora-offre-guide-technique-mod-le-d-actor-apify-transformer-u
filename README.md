@@ -2,6 +2,14 @@
 
 A small starter kit to turn a public data source into a pay-per-call API that developers and AI agents can call. It includes a written guide (`GUIDE.md`), a standard-library Python endpoint that answers HTTP 402 until a payment is verified (`x402_server.py`), an Apify actor skeleton (`actor_main.py`) and unit tests (`test_template.py`).
 
+<!-- aurora:vente -->
+## Buy
+
+**[Buy this product: 10.00 USD](https://buy.stripe.com/14A14ngFr9K6acl5Qh9IQ01)** (one-time payment, handled by Stripe)
+
+The files are public in this repository, so you can read them before you buy. See [what you get](VENTE.md) and [terms of sale](CONDITIONS.md). Questions or a problem with a purchase: open an issue here.
+<!-- /aurora:vente -->
+
 ## Install
 Python 3.9 or newer. Nothing to install for the endpoint and the tests. For the actor only: `pip install apify`.
 
