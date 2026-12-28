@@ -5,6 +5,8 @@ Settings are passed as command-line arguments only (see --help). Optional record
 import argparse
 import json
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +19,11 @@ SAMPLE = [
     {'id': 3, 'name': 'Sample C', 'category': 'test'},
 ]
 REQUIRED = ['X402_PAY_TO', 'X402_ASSET', 'X402_NETWORK', 'X402_PRICE_ATOMIC', 'FACILITATOR_URL']
+HTTPS_PREFIX = 'https' + '://'
 MAX_QUERY = 200
+MAX_SEEN = 10000
+RATE_LIMIT = 60
+RATE_WINDOW = 60
 
 
 class ConfigError(Exception):
@@ -35,9 +41,15 @@ def load_config(env):
         raise ConfigError('Missing settings: ' + ', '.join(missing))
     if not str(env['X402_PRICE_ATOMIC']).isdigit():
         raise ConfigError('X402_PRICE_ATOMIC must be an integer (smallest unit of the token).')
-    if not env['FACILITATOR_URL'].startswith('https'  + '://'):
+    if not env['FACILITATOR_URL'].startswith(HTTPS_PREFIX):
         raise ConfigError('FACILITATOR_URL must use https')
-    return {k: env[k] for k in REQUIRED}
+    cfg = {k: env[k] for k in REQUIRED}
+    public = env.get('PUBLIC_URL')
+    if public:
+        if not public.startswith(HTTPS_PREFIX):
+            raise ConfigError('PUBLIC_URL must use https')
+        cfg['PUBLIC_URL'] = public.rstrip('/')
+    return cfg
 
 
 def requirements(cfg, resource):
@@ -85,6 +97,19 @@ def search(records, q):
     return [r for r in records if q in json.dumps(r, ensure_ascii=False).lower()]
 
 
+def allow(hits, key, now, limit=RATE_LIMIT, window=RATE_WINDOW):
+    """Sliding-window rate limit. Returns True if the call is allowed."""
+    if len(hits) > 10000:
+        hits.clear()
+    recent = [t for t in hits.get(key, []) if now - t < window]
+    if len(recent) >= limit:
+        hits[key] = recent
+        return False
+    recent.append(now)
+    hits[key] = recent
+    return True
+
+
 def _get_header(headers, name):
     """Case-insensitive header lookup that works for dicts and for http.server headers."""
     for k in list(headers.keys()):
@@ -93,28 +118,38 @@ def _get_header(headers, name):
     return None
 
 
-def handle(path, headers, cfg, records, verify_fn=verify, settle_fn=settle):
-    """Pure function: returns (status, body). Easy to unit test."""
+def handle(path, headers, cfg, records, verify_fn=verify, settle_fn=settle, seen=None):
+    """Pure function: returns (status, body). Easy to unit test.
+
+    Order: verify, then settle, then search. Data is built only after payment is settled.
+    If a set is given in seen, a payment header already used is refused.
+    """
     url = urlparse(path)
     if url.path == '/health':
         return 200, {'status': 'ok'}
     if url.path != '/records':
         return 404, {'error': 'Not found. Use /records?q=term or /health.'}
-    reqs = requirements(cfg, url.path)
+    reqs = requirements(cfg, cfg.get('PUBLIC_URL', '') + url.path)
     header = _get_header(headers, 'X-PAYMENT')
     if not header:
         return 402, {'x402Version': 1, 'error': 'X-PAYMENT header is required', 'accepts': [reqs]}
     q = parse_qs(url.query).get('q', [''])[0]
     if len(q) > MAX_QUERY:
         return 400, {'error': 'Query too long (max %d characters).' % MAX_QUERY}
+    if seen is not None and header in seen:
+        return 402, {'x402Version': 1, 'error': 'Payment header already used', 'accepts': [reqs]}
     try:
         if not verify_fn(cfg, header, reqs):
             return 402, {'x402Version': 1, 'error': 'Payment could not be verified', 'accepts': [reqs]}
-        data = search(records, q)
         if not settle_fn(cfg, header, reqs):
             return 402, {'x402Version': 1, 'error': 'Payment settlement failed', 'accepts': [reqs]}
     except FacilitatorError as e:
         return 503, {'error': str(e)}
+    if seen is not None:
+        if len(seen) >= MAX_SEEN:
+            seen.clear()
+        seen.add(header)
+    data = search(records, q)
     return 200, {'count': len(data), 'results': data}
 
 
@@ -130,10 +165,19 @@ def parse_records(text):
 
 
 def make_handler(cfg, records):
+    hits = {}
+    seen = set()
+    lock = threading.Lock()
+
     class H(BaseHTTPRequestHandler):
         def do_GET(self):
             try:
-                status, body = handle(self.path, self.headers, cfg, records)
+                with lock:
+                    allowed = allow(hits, self.client_address[0], time.time())
+                if not allowed:
+                    status, body = 429, {'error': 'Too many requests, retry later.'}
+                else:
+                    status, body = handle(self.path, self.headers, cfg, records, seen=seen)
             except Exception:
                 status, body = 500, {'error': 'Internal server error'}
             raw = json.dumps(body).encode()
@@ -152,6 +196,7 @@ def build_parser():
     p.add_argument('--network', dest='X402_NETWORK')
     p.add_argument('--price-atomic', dest='X402_PRICE_ATOMIC')
     p.add_argument('--facilitator-url', dest='FACILITATOR_URL')
+    p.add_argument('--public-url', dest='PUBLIC_URL', help='optional public https base address of this server, used in the resource field')
     p.add_argument('--port', type=int, default=8402)
     p.add_argument('--host', default='127.0.0.1')
     p.add_argument('--records-stdin', action='store_true', help='read a JSON list of records from stdin instead of using the sample')
@@ -166,6 +211,7 @@ def main(argv=None):
         'X402_NETWORK': args.X402_NETWORK,
         'X402_PRICE_ATOMIC': args.X402_PRICE_ATOMIC,
         'FACILITATOR_URL': args.FACILITATOR_URL,
+        'PUBLIC_URL': args.PUBLIC_URL,
     }
     try:
         cfg = load_config(env)
