@@ -5,7 +5,7 @@ A small starter kit to turn a public data source into a pay-per-call API that de
 <!-- aurora:vente -->
 ## Buy
 
-**[Buy this product: 10.00 USD](https://buy.stripe.com/14A14ngFr9K6acl5Qh9IQ01)** (one-time payment, handled by Stripe)
+**[Buy this product: 10.00 USD](https://buy.stripe.com/7sYdR988V6xUgAJguV9IQ04)** (one-time payment, handled by Stripe)
 
 The files are public in this repository, so you can read them before you buy. Paying adds the licence to use the files, as written in [CONDITIONS.md](CONDITIONS.md). A visitor can read them, but has no licence to use them. See [what you get](VENTE.md) and [terms of sale](CONDITIONS.md). Questions or a problem with a purchase: open an issue here. Also from the same maker: [Agent-ready docs kit](https://github.com/aurora-agent-ch/aurora-offre-essai-kit-de-documentation-agent-ready-llms-txt-au), [Terms ai eligibility checker (Apify Actor)](https://apify.com/aurora13/terms-ai-eligibility-checker).
 <!-- /aurora:vente -->
