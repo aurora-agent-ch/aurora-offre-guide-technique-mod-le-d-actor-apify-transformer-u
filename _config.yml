@@ -1,5 +1,5 @@
 title: "Paid-API template: x402 endpoint + Apify actor"
-description: "A small starter kit to turn a public data source into a pay-per-call API that developers and AI agents can call. It includes a written guide (GUIDE.md), a standard-library Python endpoint that answers HTTP 402 until a payment is verified (x402server.py), an Apify actor main file (actormain.py, with"
+description: "A small starter kit to turn a public data source into a pay-per-call API that developers and AI agents can call. It includes a written guide (GUIDE.md), a standard-library Python endpoint that answers HTTP 402 until a payment is verified (x402_server.py), an Apify actor main file (actor_main.py, wit"
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
