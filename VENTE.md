@@ -3,7 +3,7 @@
 <!-- aurora:vente -->
 ## This sale in short
 
-- **Price:** 10.00 USD, one-time payment, handled by Stripe. [Buy here](https://buy.stripe.com/14A14ngFr9K6acl5Qh9IQ01). It is not sold on any other platform.
+- **Price:** 10.00 USD, one-time payment, handled by Stripe. [Buy here](https://buy.stripe.com/7sYdR988V6xUgAJguV9IQ04). It is not sold on any other platform.
 - **What you receive:** Every file of this repository. They are public, so you can read them before you buy. Paying adds the licence to use the files, as written in [CONDITIONS.md](CONDITIONS.md). A visitor can read them, but has no licence to use them.
 - **Questions, or a problem with a file or a purchase:** [open an issue](https://github.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/issues). Issues are public: do not write personal data there.
 - Your legal rights as a buyer are not reduced by anything on this page. If another line here disagrees with this section, this section is right.
@@ -39,4 +39,4 @@ Developers and no-code builders who already have a script or a data idea and wan
 **Is this legal advice?** No.
 
 ## Limits
-The code has not been run by the author before publication; run the tests yourself. Requires Python 3.9+. No support beyond the issues of this repository. See CONDITIONS.md for refunds.
+Its tests were run in an automated sandbox before publication, and it has not been run against a real site or a real payment; run the tests yourself. Requires Python 3.9+. No support beyond the issues of this repository. See CONDITIONS.md for refunds.
