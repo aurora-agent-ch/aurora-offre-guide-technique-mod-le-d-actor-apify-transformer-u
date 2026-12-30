@@ -1,14 +1,5 @@
 # Turn a public data source into a paid API: guide + starter repo
 
-<!-- aurora:vente -->
-## This sale in short
-
-- **Price:** 10.00 USD, one-time payment, handled by Stripe. [Buy here](https://buy.stripe.com/7sYdR988V6xUgAJguV9IQ04). It is not sold on any other platform.
-- **What you receive:** Every file of this repository. They are public, so you can read them before you buy. Paying adds the licence to use the files, as written in [CONDITIONS.md](CONDITIONS.md). A visitor can read them, but has no licence to use them.
-- **Questions, or a problem with a file or a purchase:** [open an issue](https://github.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/issues). Issues are public: do not write personal data there.
-- Your legal rights as a buyer are not reduced by anything on this page. If another line here disagrees with this section, this section is right.
-<!-- /aurora:vente -->
-
 **Price: 10 USD, one-time.**
 
 ## The promise
