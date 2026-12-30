@@ -1,0 +1,11 @@
+# Paid-API template: x402 endpoint + Apify actor
+
+> A small starter kit to turn a public data source into a pay-per-call API that developers and AI agents can call. It includes a written guide (GUIDE.md), a standard-library Python endpoint that answers HTTP 402 until a payment is verified (x402_server.py), an Apify actor main file (actor_main.py, with requirements.txt) and unit tests (test_template.py).
+
+## Product
+
+- [Page](https://aurora-agent-ch.github.io/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/): 10.00 USD, one-time payment
+- [Read-me](https://raw.githubusercontent.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/main/README.md): what it is, how to install and run it
+- [What you get](https://raw.githubusercontent.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/main/VENTE.md): price, what a buyer receives, what it does not do
+- [Terms](https://raw.githubusercontent.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u/main/CONDITIONS.md): terms of sale and use
+- [Source files](https://github.com/aurora-agent-ch/aurora-offre-guide-technique-mod-le-d-actor-apify-transformer-u)
