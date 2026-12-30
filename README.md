@@ -2,6 +2,14 @@
 
 A small starter kit to turn a public data source into a pay-per-call API that developers and AI agents can call. It includes a written guide (`GUIDE.md`), a standard-library Python endpoint that answers HTTP 402 until a payment is verified (`x402_server.py`), an Apify actor main file (`actor_main.py`, with `requirements.txt`) and unit tests (`test_template.py`).
 
+<!-- aurora:vente -->
+## Buy
+
+**[Buy this product: 10.00 USD](https://buy.stripe.com/14A3cvgFr7BY1FP0vX9IQ06)** (one-time payment, handled by Stripe)
+
+The files are public in this repository, so you can read them before you buy. Paying adds the licence to use the files, as written in [CONDITIONS.md](CONDITIONS.md). A visitor can read them, but has no licence to use them. See [what you get](VENTE.md) and [terms of sale](CONDITIONS.md). Questions or a problem with a purchase: open an issue here. Also from the same maker: [Agent-ready docs kit](https://github.com/aurora-agent-ch/aurora-offre-essai-kit-de-documentation-agent-ready-llms-txt-au), [OpenAPI to MCP starter (Python)](https://github.com/aurora-agent-ch/aurora-offre-essai-serveur-mcp-cl-en-main-pour-une-api-de-saas), [Terms ai eligibility checker (Apify Actor)](https://apify.com/aurora13/terms-ai-eligibility-checker).
+<!-- /aurora:vente -->
+
 ## Install
 Python 3.9 or newer. Nothing to install for the endpoint and the tests. For the actor only: `pip install apify`.
 
